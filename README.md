@@ -16,6 +16,10 @@ The February demo returns **9 transactions** and saves `daily-transactions.png`.
 
 ![Bar chart showing nine fictional February 2024 transactions. The busiest day is February 8 with three transactions.](examples/february-2024.png)
 
+## Jupyter notebook
+
+Open [the runnable notebook](banking-transactions.ipynb) to step through the query and chart. Install the packages in `requirements.txt` plus `jupyterlab` and `ipykernel`, then open the notebook from the repository root and choose **Run All**.
+
 ## How it works
 
 - **SQLite:** a parameterized SQL query retrieves only the selected month and year.

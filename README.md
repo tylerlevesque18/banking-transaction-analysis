@@ -1,6 +1,9 @@
 # Banking Transaction Analysis
 
-How many transactions did a bank process each day of a selected month? This Python and SQL project lists the month's transactions and charts the daily counts.
+Which days were busiest, and which had no activity at all? Choose a month and year to retrieve transactions from SQLite and chart the daily counts in Python.
+
+**About this version**  
+I adapted my Merrimack College Python and SQL coursework into a standalone demo. The [Python script](banking.py) and [notebook](banking-transactions.ipynb) use fictional records so you can try the workflow without the original course files.
 
 ## Run the demo
 
@@ -26,4 +29,6 @@ Open [the runnable notebook](banking-transactions.ipynb) to step through the que
 - **pandas:** turns query results into a table and counts transactions by calendar day.
 - **Matplotlib:** saves a bar chart for the full month, including days with no activity.
 
-Adapted from my Merrimack College Python and SQL course project. The portfolio version keeps the original query-and-chart workflow but replaces course files with self-contained demo data.
+## What the tests check
+
+The [four unit tests](test_banking.py) check that the query returns records in order and excludes neighboring months, the chart data includes quiet days and leap day, an empty month produces zero counts, and invalid month or year inputs raise an error.

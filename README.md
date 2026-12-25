@@ -1,34 +1,28 @@
 # Banking Transaction Analysis
 
-Which days were busiest, and which had no activity at all? Choose a month and year to retrieve transactions from SQLite and chart the daily counts in Python.
+Choose a month and year to list bank transactions and plot daily activity. This Python and SQLite project uses all **21 fictional transactions** from the original Merrimack College course database. The records span 14 active months from January 2000 through December 2004.
 
-**About this version**  
-I adapted my Merrimack College Python and SQL coursework into a standalone demo. The [Python script](banking.py) and [notebook](banking-transactions.ipynb) use fictional records so you can try the workflow without the original course files.
+## Run the report
 
-## Run the demo
-
-Use Python 3.10 or newer. The demo creates an in-memory SQLite database with fictional transactions, so you don't need a server, login, or database download.
+Use Python 3.10 or newer from the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
-python banking.py 2 2024
+python banking.py 1 2000
 python -m unittest -v
 ```
 
-The February demo returns **9 transactions** and saves `daily-transactions.png`. February 8 has the most activity (3 transactions). The chart shows zero-activity days and includes February 29.
+The report lists three transactions on January 15 and saves `daily-transactions.png`. Try `python banking.py 7 2003` for a second example with two transactions on July 30.
 
-![Bar chart showing nine fictional February 2024 transactions. The busiest day is February 8 with three transactions.](examples/february-2024.png)
+![January 2000 daily activity with three transactions on January 15 and zero on all other days](examples/january-2000.png)
 
-## Jupyter notebook
+## Explore the notebook
 
-Open [the runnable notebook](banking-transactions.ipynb) to step through the query and chart. Install the packages in `requirements.txt` plus `jupyterlab` and `ipykernel`, then open the notebook from the repository root and choose **Run All**.
+Install JupyterLab and ipykernel, then open [the notebook](banking-transactions.ipynb) and choose **Run All**. Change the month and year in the query cell to explore another period.
 
 ## How it works
 
-- **SQLite:** a parameterized SQL query retrieves only the selected month and year.
-- **pandas:** turns query results into a table and counts transactions by calendar day.
-- **Matplotlib:** saves a bar chart for the full month, including days with no activity.
-
-## What the tests check
-
-The [four unit tests](test_banking.py) check that the query returns records in order and excludes neighboring months, the chart data includes quiet days and leap day, an empty month produces zero counts, and invalid month or year inputs raise an error.
+- [transactions.sql](transactions.sql) contains all nine columns of the original transaction table. The standalone export omits foreign key constraints to unrelated tables and requires no login.
+- [banking.py](banking.py) loads the export into an in-memory SQLite database. The Bank class uses a parameterized query to select and sort transactions.
+- pandas counts transactions by day and fills gaps with zeros. Matplotlib plots the calendar month.
+- [Tests](test_banking.py) cover the course dataset, query order, daily totals, leap years, empty months and invalid inputs.

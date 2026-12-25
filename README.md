@@ -1,6 +1,8 @@
 # Banking Transaction Analysis
 
-Choose a month and year to list bank transactions and plot daily activity. This Python and SQLite project uses all **21 fictional transactions** from the original Merrimack College course database. The records span 14 active months from January 2000 through December 2004.
+Choose a month and year to list bank transactions and plot daily activity. The dataset spans 14 active months from January 2000 through December 2004.
+
+> **Data disclaimer** — Merrimack College provided fictional banking data for this assignment. No transactions represent real customers or accounts. This version replaces the earlier demo records with all 21 transactions from the original course database, unchanged.
 
 ## Run the report
 
